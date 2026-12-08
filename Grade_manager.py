@@ -1,22 +1,45 @@
-def calculate_grade():
 
-    mark1 = float(input("Enter Tamil mark: "))  
-    mark2 = float(input("Enter English mark: "))
-    mark3 = float(input("Enter Maths mark: "))
-    mark4 = float(input("Enter Science mark: "))
-    mark5 = float(input("Enter Social Science mark: "))
-    marks = [mark1, mark2, mark3, mark4, mark5]
-    average = sum(marks) / len(marks)
-    print("Average mark: ", average)
-    if average >= 90:
-        print("Grade: A")
-    elif average >= 80:
-        print("Grade: B")   
-    elif average >= 70:
-        print("Grade: C")   
-    elif average >= 60:
-        print("Grade: D")
-    else:   
-        print("Grade: F")
+def student_result():
+    try:
+        students = {
+            "Priya": 92,
+            "Arun": 78,
+            "Divya": 59
+        }
 
-calculate_grade()
+        total = 0
+        highest = 0
+        lowest = 100
+
+        print("Name       Mark    Grade")
+
+        for name, mark in students.items():
+
+            if mark >= 90:
+                grade = "A"
+            elif mark >= 70:
+                grade = "C"
+            else:
+                grade = "E"
+
+            print(f"{name:<11}{mark:<8}{grade}")
+
+            total += mark
+
+            if mark > highest:
+                highest = mark
+
+            if mark < lowest:
+                lowest = mark
+
+        average = total / len(students)
+
+        print("\nAverage:", round(average, 1), end=" ")
+        print("Highest:", highest, end=" ")
+        print("Lowest:", lowest)
+
+    except (ValueError, ZeroDivisionError) as e:
+        print("Error:", e)
+
+
+student_result()
