@@ -2,9 +2,9 @@ import os
 
 # Turn LangSmith tracking ON
 os.environ["LANGSMITH_TRACING"] = "true"
-os.environ["LANGSMITH_API_KEY"] = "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"   # <-- paste your key
+os.environ["LANGSMITH_API_KEY"] = "Langsmith key"   # <-- paste your key
 os.environ["LANGSMITH_PROJECT"] = "traced_app.py"          # runs are grouped under this name
-os.environ["OPENAI_API_KEY"] = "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"          # <-- paste your key
+os.environ["OPENAI_API_KEY"] = "Open ai api key"          # <-- paste your key
 
 print("LangSmith is connected!")
 
